@@ -1,0 +1,1421 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رحلتي مع حفظ الرواية</title>
+  <!-- خط عربي واضح وأنيق -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            plum: {
+              50: '#fbf6ff',
+              100: '#f5ebff',
+              200: '#ead6fe',
+              500: '#8b46d9',
+              600: '#7430c4',
+              700: '#5e23a6',
+              800: '#491c82',
+            },
+            roseblush: {
+              50: '#fff5f8',
+              100: '#ffe4ed',
+              200: '#fecadd',
+              500: '#d94d7a',
+              600: '#c23664',
+            },
+            gold: {
+              100: '#fef6d8',
+              300: '#f9d86c',
+              400: '#f4c430',
+              500: '#d99b16',
+              600: '#b37a0b',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --app-font-scale: 1;
+    }
+    html {
+      font-size: calc(16px * var(--app-font-scale));
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Tajawal', system-ui, sans-serif;
+      background: linear-gradient(180deg, #faf5ff 0%, #fff7fa 45%, #f8f5fc 100%);
+      color: #2d1f3d;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .hero-gradient {
+      background: linear-gradient(145deg, #5b24b0 0%, #7d36c7 48%, #b94b8c 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .soft-card {
+      background: #ffffff;
+      border: 1px solid rgba(139, 70, 217, 0.12);
+      box-shadow: 0 10px 30px -14px rgba(73, 28, 130, 0.14);
+    }
+    .week-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .week-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px -12px rgba(94, 35, 166, 0.2);
+    }
+    .progress-track {
+      background: rgba(255, 255, 255, 0.26);
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #f4c430 0%, #ffe07d 100%);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gold-badge {
+      background: linear-gradient(135deg, #fff8dc 0%, #fde89d 100%);
+      border: 1px solid #ecc654;
+      color: #7c5200;
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: confetti-fall 1.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    }
+    @keyframes confetti-fall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(720deg) scale(0.7); opacity: 0; }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.35s ease both;
+    }
+    .toast-enter {
+      animation: fadeSlideUp 0.25s ease both;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-plum-200 selection:text-plum-800">
+
+  <!-- ===================== شاشة الترحيب (تظهر مرة واحدة فقط) ===================== -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-gradient-to-br from-[#491c82]/95 via-[#6e2eb5]/95 to-[#a63d78]/95 backdrop-blur-md">
+    <div class="w-full max-w-md bg-white rounded-[2rem] shadow-2xl p-6 sm:p-8 text-center animate-in">
+      <div class="mx-auto mb-4 w-20 h-20 rounded-full bg-gradient-to-br from-plum-100 to-roseblush-100 flex items-center justify-center text-4xl shadow-inner">
+        🌸
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-plum-800 mb-2">رحلتي مع حفظ الرواية</h1>
+      <p class="text-sm font-medium text-roseblush-600 mb-4">من سورة ق إلى سورة الناس • خطوة مباركة تلو الأخرى</p>
+      <p class="text-slate-600 leading-relaxed mb-6 text-sm sm:text-base">
+        مرحباً بكِ يا غالية. مهما كان مقدار تأخركِ أو طول فترة توقفكِ، فأهلاً بكِ اليوم لبداية جديدة مطمئنة. هذا التطبيق يرافقكِ ويشجعكِ على قدر استطاعتكِ، بلا لوم ولا استعجال.
+      </p>
+      <form id="welcomeForm" class="space-y-4">
+        <div class="text-right">
+          <label for="welcomeNameInput" class="block text-sm font-bold text-plum-800 mb-1.5">كيف تحبين أن نناديكِ؟</label>
+          <input
+            id="welcomeNameInput"
+            type="text"
+            maxlength="40"
+            required
+            placeholder="اكتبي اسمكِ الكريم..."
+            class="w-full rounded-2xl border border-plum-200 bg-plum-50/50 px-4 py-3.5 text-plum-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-plum-500 transition"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full rounded-2xl hero-gradient text-white font-bold py-3.5 text-base shadow-lg hover:opacity-95 active:scale-[0.99] transition"
+        >
+          ابدئي رحلتكِ المباركة ✨
+        </button>
+      </form>
+      <p class="text-xs text-slate-400 mt-4">بياناتكِ تُحفظ على جهازكِ ومتصفحكِ الحاليين فقط.</p>
+    </div>
+  </div>
+
+  <!-- ===================== التطبيق الرئيسي ===================== -->
+  <div id="appShell" class="min-h-screen flex flex-col">
+
+    <!-- الهيدر العلوي المستلهم من التصميم المرجعي -->
+    <header class="hero-gradient text-white rounded-b-[2.2rem] shadow-xl pb-7 pt-5 px-4 sm:px-6">
+      <div class="max-w-5xl mx-auto">
+        <!-- شريط الأدوات العلوي -->
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 text-xl">🌿</span>
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold leading-tight">رحلتي مع حفظ الرواية</h1>
+              <p class="text-xs text-white/80">خطة موحدة • 137 ورداً • 23 أسبوعاً</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="fontMinusBtn" type="button" title="تصغير الخط" class="h-9 w-9 rounded-xl bg-white/15 hover:bg-white/25 text-sm font-bold transition">أ-</button>
+            <button id="fontPlusBtn" type="button" title="تكبير الخط" class="h-9 w-9 rounded-xl bg-white/15 hover:bg-white/25 text-sm font-bold transition">أ+</button>
+            <button id="openSettingsBtn" type="button" title="الإعدادات والنسخ الاحتياطي" class="h-9 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-xs sm:text-sm font-bold transition flex items-center gap-1">
+              <span>⚙️</span><span class="hidden sm:inline">الإعدادات</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- بطاقة الترحيب الشخصي -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
+              <span>مرحباً يا</span>
+              <span id="headerUserName" class="text-gold-300">غالية</span>
+              <span>🌟</span>
+            </p>
+            <p id="dailyMotivation" class="text-white/90 text-sm sm:text-base mt-1 leading-relaxed">
+              قليل دائم خير من كثير منقطع.
+            </p>
+          </div>
+          <button
+            id="continueJourneyBtn"
+            type="button"
+            class="shrink-0 rounded-2xl bg-gradient-to-l from-gold-400 to-gold-300 text-plum-800 font-extrabold px-5 py-3 shadow-lg hover:brightness-105 active:scale-[0.98] transition text-sm sm:text-base"
+          >
+            واصلي رحلتكِ ←
+          </button>
+        </div>
+
+        <!-- بطاقات المستوى و XP -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+          <div class="glass-card rounded-2xl p-3.5 text-center">
+            <div id="statLevel" class="text-base sm:text-lg font-extrabold text-white">بداية مباركة</div>
+            <div class="text-xs text-white/80 mt-0.5">المستوى الحالي</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 text-center">
+            <div class="text-base sm:text-lg font-extrabold text-gold-300"><span id="statXP">0</span> XP</div>
+            <div class="text-xs text-white/80 mt-0.5">رصيد النقاط</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 text-center">
+            <div class="text-base sm:text-lg font-extrabold text-white"><span id="statCups">0</span> / 23</div>
+            <div class="text-xs text-white/80 mt-0.5">الأسابيع بالكأس 🏆</div>
+          </div>
+          <div class="glass-card rounded-2xl p-3.5 text-center">
+            <div class="text-base sm:text-lg font-extrabold text-white"><span id="statBadges">0</span></div>
+            <div class="text-xs text-white/80 mt-0.5">الأوسمة المكتسبة</div>
+          </div>
+        </div>
+
+        <!-- شريط التقدم العام + النبتة النامية -->
+        <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+          <div id="plantContainer" class="shrink-0 w-24 h-24 rounded-2xl bg-white/12 flex items-center justify-center p-2" aria-label="نبتة التقدم">
+            <!-- يتم رسم النبتة SVG ديناميكياً حسب التقدم -->
+          </div>
+          <div class="w-full">
+            <div class="flex items-center justify-between text-sm font-bold mb-2">
+              <span><span id="statWirds">0</span> من 137 ورداً</span>
+              <span id="statPercent" class="text-gold-300">0%</span>
+            </div>
+            <div class="progress-track h-3.5 rounded-full overflow-hidden mb-2.5">
+              <div id="globalProgressFill" class="progress-fill h-full rounded-full" style="width: 0%;"></div>
+            </div>
+            <p class="text-xs text-white/85 flex items-start gap-1.5">
+              <span>ℹ️</span>
+              <span>يتم حفظ تقدمكِ تلقائياً على هذا الجهاز وهذا المتصفح فقط. يمكنكِ أخذ نسخة احتياطية من الإعدادات في أي وقت.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- شريط التنقل بين الأقسام الرئيسية -->
+    <nav class="max-w-5xl w-full mx-auto px-4 sm:px-6 -mt-4 z-10">
+      <div class="soft-card rounded-2xl p-1.5 grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+        <button data-tab="path" class="tab-btn rounded-xl py-2.5 px-3 text-sm font-bold transition bg-plum-600 text-white shadow-sm">
+          🗓️ المسار الأسبوعي
+        </button>
+        <button data-tab="stats" class="tab-btn rounded-xl py-2.5 px-3 text-sm font-bold transition text-plum-800 hover:bg-plum-50">
+          📊 الإحصائيات والأوسمة
+        </button>
+        <button data-tab="week" id="tabWeekBtn" class="tab-btn col-span-2 sm:col-span-1 rounded-xl py-2.5 px-3 text-sm font-bold transition text-plum-800 hover:bg-plum-50 hidden">
+          📖 تفاصيل الأسبوع
+        </button>
+      </div>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+
+      <!-- ============ عرض 1: المسار الأسبوعي ============ -->
+      <section id="viewPath" class="space-y-4 animate-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-extrabold text-plum-800 flex items-center gap-2">
+              <span>جدول الرحلة المباركة</span>
+              <span>🌸</span>
+            </h2>
+            <p class="text-sm text-slate-600">جميع الأسابيع متاحة دائماً دون قيود زمنية. اختاري الأسبوع الذي يناسبكِ.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-600">
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800">🏆 مكتمل ومُسمَّع</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">✅ إنجاز دون تسميع</span>
+            <span class="px-2.5 py-1 rounded-full bg-plum-50 border border-plum-200 text-plum-700">📍 التالي المقترح</span>
+          </div>
+        </div>
+
+        <div id="weeksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- يتم توليد بطاقات الأسابيع الـ 23 عبر JavaScript -->
+        </div>
+      </section>
+
+      <!-- ============ عرض 2: محتوى الأسبوع ============ -->
+      <section id="viewWeek" class="hidden space-y-5 animate-in">
+        <div class="soft-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <button id="backToPathBtn" type="button" class="rounded-xl bg-plum-50 hover:bg-plum-100 text-plum-700 font-bold px-3.5 py-2 text-sm transition">
+              → العودة للمسار
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="prevWeekBtn" type="button" class="rounded-xl border border-plum-200 hover:bg-plum-50 text-plum-700 font-bold px-3 py-2 text-sm transition">
+                السابق
+              </button>
+              <button id="nextWeekBtn" type="button" class="rounded-xl border border-plum-200 hover:bg-plum-50 text-plum-700 font-bold px-3 py-2 text-sm transition">
+                التالي
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-plum-100">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <h2 id="weekTitle" class="text-2xl font-extrabold text-plum-800">الأسبوع الأول</h2>
+                <span id="weekStatusBadge" class="text-xs font-bold px-2.5 py-1 rounded-full"></span>
+              </div>
+              <p id="weekSurahs" class="text-sm text-roseblush-600 font-medium"></p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button id="markAllWeekBtn" type="button" class="rounded-xl bg-plum-50 hover:bg-plum-100 text-plum-700 border border-plum-200 font-bold px-3.5 py-2 text-xs sm:text-sm transition">
+                تحديد جميع أوراد الأسبوع كمحفوظة
+              </button>
+              <button id="openShareModalBtn" type="button" class="rounded-xl hero-gradient text-white font-bold px-4 py-2 text-xs sm:text-sm shadow-md hover:opacity-95 transition">
+                📤 مشاركة الإنجاز الأسبوعي
+              </button>
+            </div>
+          </div>
+
+          <!-- شريط تقدم الأسبوع -->
+          <div class="mt-4">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-plum-800 mb-1.5">
+              <span id="weekProgressText">0 من 6 أوراد</span>
+              <span id="weekProgressPercent">0%</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-plum-100 overflow-hidden">
+              <div id="weekProgressBar" class="h-full rounded-full bg-gradient-to-l from-roseblush-500 to-plum-500 transition-all duration-500" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- بطاقات الأوراد اليومية -->
+        <div id="wirdsList" class="space-y-3.5">
+          <!-- يتم التوليد ديناميكياً -->
+        </div>
+
+        <!-- خانة التسميع الأسبوعي -->
+        <div class="soft-card rounded-3xl p-5 sm:p-6 border-2 border-dashed border-gold-300 bg-gradient-to-l from-amber-50/60 to-white">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="text-3xl">🎙️</span>
+              <div>
+                <h3 class="font-extrabold text-plum-800 text-lg">التسميع الأسبوعي</h3>
+                <p class="text-sm text-slate-600 mt-0.5">
+                  بعد تسميع مقرر هذا الأسبوع مع المعلمة في ورشة تلغرام، ضعي علامة الإتمام لتحصلي على الكأس الذهبي (+20 XP).
+                </p>
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-3 cursor-pointer shrink-0 bg-white border border-gold-300 rounded-2xl px-4 py-3 shadow-sm hover:bg-amber-50 transition">
+              <input id="weekRecitedCheckbox" type="checkbox" class="h-5 w-5 accent-amber-500 rounded cursor-pointer" />
+              <span class="font-bold text-sm text-plum-800">تم تسميع مقرر هذا الأسبوع</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ عرض 3: الإحصائيات والأوسمة ============ -->
+      <section id="viewStats" class="hidden space-y-5 animate-in">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+          <div class="soft-card rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-plum-700" id="sPercent">0%</div>
+            <div class="text-xs text-slate-500 mt-1">نسبة إنجاز الحفظ</div>
+          </div>
+          <div class="soft-card rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-amber-600" id="sCups">0</div>
+            <div class="text-xs text-slate-500 mt-1">أسابيع مكتملة بالكأس</div>
+          </div>
+          <div class="soft-card rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-roseblush-600" id="sPendingRecite">0</div>
+            <div class="text-xs text-slate-500 mt-1">أسابيع بانتظار التسميع</div>
+          </div>
+          <div class="soft-card rounded-2xl p-4 text-center">
+            <div class="text-2xl font-extrabold text-emerald-600" id="sCompletedSurahs">0</div>
+            <div class="text-xs text-slate-500 mt-1">سور مكتملة بالكامل</div>
+          </div>
+        </div>
+
+        <div class="soft-card rounded-3xl p-5 sm:p-6">
+          <h3 class="text-lg font-extrabold text-plum-800 mb-3 flex items-center gap-2">
+            <span>🏅 الأوسمة المكتسبة</span>
+          </h3>
+          <div id="badgesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+            <!-- يتم توليد الأوسمة عبر JS -->
+          </div>
+        </div>
+
+        <div class="soft-card rounded-3xl p-5 sm:p-6">
+          <h3 class="text-lg font-extrabold text-plum-800 mb-2">📖 السور المكتملة حتى الآن</h3>
+          <p class="text-xs text-slate-500 mb-3">يُحتسب تمام السورة عند تأشير جميع الأوراد التي تحتويها.</p>
+          <div id="completedSurahsList" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="soft-card rounded-3xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-lg font-extrabold text-plum-800">🌿 الأوراد المتبقية</h3>
+            <span id="sRemainingWirds" class="font-extrabold text-plum-600 bg-plum-50 px-3 py-1 rounded-full text-sm">137 ورداً</span>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            تذكري دائماً: لا يُقاس نجاحكِ بالسرعة، بل بالثبات والعودة المتجددة إلى كتاب الله. كل خطوة صغيرة تحفظينها اليوم هي بركة باقية بإذن الله.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- تذييل بسيط -->
+    <footer class="text-center text-xs text-slate-400 py-5 px-4">
+      «رحلتي مع حفظ الرواية» — تطبيق مخصص لمرافقة الدارسات برفق وثبات 🤍
+    </footer>
+  </div>
+
+  <!-- ===================== نافذة مشاركة التقرير الأسبوعي ===================== -->
+  <div id="shareModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-800/50 backdrop-blur-sm">
+    <div class="w-full max-w-lg bg-white rounded-3xl shadow-2xl p-5 sm:p-6 animate-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-plum-800 flex items-center gap-2">
+          <span>📤 تقرير الإنجاز الأسبوعي</span>
+        </h3>
+        <button id="closeShareModalBtn" type="button" class="h-8 w-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">×</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-3">
+        يمكنكِ تعديل الرسالة قبل نسخها وإرسالها بنفسكِ في موضوع التسميع المخصص على تلغرام.
+      </p>
+      <textarea
+        id="shareReportTextarea"
+        rows="11"
+        class="w-full rounded-2xl border border-plum-200 bg-plum-50/40 p-3.5 text-sm text-plum-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-plum-500"
+      ></textarea>
+      <div class="mt-4 space-y-2.5">
+        <button id="copyAndOpenTelegramBtn" type="button" class="w-full rounded-2xl hero-gradient text-white font-bold py-3 text-sm sm:text-base shadow-md hover:opacity-95 transition">
+          نسخ التقرير وفتح تلغرام 📲
+        </button>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="copyReportOnlyBtn" type="button" class="rounded-xl bg-plum-50 hover:bg-plum-100 text-plum-700 font-bold py-2.5 text-sm border border-plum-200 transition">
+            نسخ التقرير فقط
+          </button>
+          <a href="https://t.me/c/2808928998/29616" target="_blank" rel="noopener noreferrer" class="text-center rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 font-bold py-2.5 text-sm border border-sky-200 transition">
+            فتح موضوع التسميع
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== نافذة الإعدادات والنسخ الاحتياطي ===================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-plum-800/50 backdrop-blur-sm">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-5 sm:p-6 animate-in max-h-[90vh] overflow-y-auto space-y-5">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-plum-800">⚙️ الإعدادات والنسخ الاحتياطي</h3>
+        <button id="closeSettingsModalBtn" type="button" class="h-8 w-8 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">×</button>
+      </div>
+
+      <!-- تعديل الاسم -->
+      <div class="space-y-2">
+        <label for="editNameInput" class="block text-sm font-bold text-plum-800">تعديل اسم الدارسة (دون حذف التقدم)</label>
+        <div class="flex gap-2">
+          <input id="editNameInput" type="text" maxlength="40" class="flex-1 rounded-xl border border-plum-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-plum-500" />
+          <button id="saveNameBtn" type="button" class="rounded-xl bg-plum-600 hover:bg-plum-700 text-white font-bold px-4 py-2 text-sm transition">حفظ</button>
+        </div>
+      </div>
+
+      <!-- النسخ الاحتياطي -->
+      <div class="pt-3 border-t border-plum-100 space-y-2.5">
+        <h4 class="text-sm font-bold text-plum-800">النسخة الاحتياطية (JSON)</h4>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="exportBackupBtn" type="button" class="rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold py-2.5 text-sm transition">
+            📥 تصدير نسخة
+          </button>
+          <label class="cursor-pointer text-center rounded-xl bg-plum-50 hover:bg-plum-100 text-plum-700 border border-plum-200 font-bold py-2.5 text-sm transition">
+            📤 استيراد نسخة
+            <input id="importBackupInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+        <p class="text-xs text-slate-400">يتم حفظ كل بياناتكِ على هذا الجهاز والمتصفح فقط.</p>
+      </div>
+
+      <!-- إعادة الضبط -->
+      <div class="pt-3 border-t border-plum-100">
+        <button id="resetAppBtn" type="button" class="w-full rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold py-2.5 text-sm transition">
+          إعادة ضبط التطبيق بالكامل
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== نافذة التأكيد المخصصة (بديل confirm) ===================== -->
+  <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-plum-800/50 backdrop-blur-sm">
+    <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 text-center animate-in">
+      <div class="text-3xl mb-2">✨</div>
+      <h4 id="confirmTitle" class="text-lg font-extrabold text-plum-800 mb-2">تأكيد الإجراء</h4>
+      <p id="confirmMessage" class="text-sm text-slate-600 mb-5 leading-relaxed"></p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="confirmCancelBtn" type="button" class="rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 text-sm transition">إلغاء</button>
+        <button id="confirmAcceptBtn" type="button" class="rounded-xl bg-plum-600 hover:bg-plum-700 text-white font-bold py-2.5 text-sm transition">نعم، متابعة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- حاوية الإشعارات العائمة (بديل alert) -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none w-[92vw] max-w-sm"></div>
+
+  <script>
+    /*************************************************************************
+     * 1. الثوابت وبيانات خطة الحفظ الموحدة (137 ورداً في 23 أسبوعاً)
+     * - من صفحة 518 إلى 581 (64 صفحة × 2 = 128 ورداً)
+     * - جزء عمّ: 9 أوراد ثابتة وفق التقسيم المحدد
+     *************************************************************************/
+    const TELEGRAM_TOPIC_URL = 'https://t.me/c/2808928998/29616';
+    const STORAGE_KEY = 'rihlati_riwaya_state_v1';
+
+    const MOTIVATIONAL_PHRASES = [
+      'قليل دائم خير من كثير منقطع.',
+      'مرحباً بعودتكِ، فكل خطوة لها قيمتها.',
+      'لا تستصغري إنجاز اليوم.',
+      'بارك الله في همتكِ، واصلي على مهل وثبات.',
+      'ما مضى لا يمنعكِ من بداية مباركة اليوم.',
+      'رحلتكِ مستمرة، وخطواتكِ الصغيرة تصنع فرقاً.'
+    ];
+
+    const SURAH_NAMES_BY_START_PAGE = [
+      { page: 518, name: 'ق' },
+      { page: 520, name: 'الذاريات' },
+      { page: 523, name: 'الطور' },
+      { page: 526, name: 'النجم' },
+      { page: 528, name: 'القمر' },
+      { page: 531, name: 'الرحمن' },
+      { page: 534, name: 'الواقعة' },
+      { page: 537, name: 'الحديد' },
+      { page: 542, name: 'المجادلة' },
+      { page: 545, name: 'الحشر' },
+      { page: 549, name: 'الممتحنة' },
+      { page: 551, name: 'الصف' },
+      { page: 553, name: 'الجمعة' },
+      { page: 554, name: 'المنافقون' },
+      { page: 556, name: 'التغابن' },
+      { page: 558, name: 'الطلاق' },
+      { page: 560, name: 'التحريم' },
+      { page: 562, name: 'الملك' },
+      { page: 564, name: 'القلم' },
+      { page: 566, name: 'الحاقة' },
+      { page: 568, name: 'المعارج' },
+      { page: 570, name: 'نوح' },
+      { page: 572, name: 'الجن' },
+      { page: 574, name: 'المزمل' },
+      { page: 575, name: 'المدثر' },
+      { page: 577, name: 'القيامة' },
+      { page: 578, name: 'الإنسان' },
+      { page: 580, name: 'المرسلات' }
+    ];
+
+    // خريطة دقيقة لكل صفحة من 518 إلى 581 (نصف أول ونصف ثانٍ)
+    const SHARED_HALF_MAP = {
+      520: [['ق'], ['الذاريات']],
+      523: [['الذاريات'], ['الطور']],
+      526: [['النجم'], ['النجم']],
+      528: [['النجم'], ['القمر']],
+      531: [['القمر'], ['الرحمن']],
+      534: [['الرحمن', 'الواقعة'], ['الواقعة']],
+      537: [['الواقعة'], ['الحديد']],
+      542: [['المجادلة'], ['المجادلة']],
+      545: [['المجادلة'], ['الحشر']],
+      549: [['الممتحنة'], ['الممتحنة']],
+      551: [['الممتحنة'], ['الصف']],
+      553: [['الجمعة'], ['الجمعة']],
+      554: [['الجمعة'], ['المنافقون']],
+      556: [['التغابن'], ['التغابن']],
+      558: [['الطلاق'], ['الطلاق']],
+      560: [['التحريم'], ['التحريم']],
+      562: [['الملك'], ['الملك']],
+      564: [['القلم'], ['القلم']],
+      566: [['الحاقة'], ['الحاقة']],
+      568: [['المعارج'], ['المعارج']],
+      570: [['نوح'], ['نوح']],
+      572: [['الجن'], ['الجن']],
+      574: [['المزمل'], ['المزمل']],
+      575: [['المزمل'], ['المدثر']],
+      577: [['القيامة'], ['القيامة']],
+      578: [['القيامة'], ['الإنسان']],
+      580: [['الإنسان'], ['المرسلات']]
+    };
+
+    // أسماء الأوراد التسعة الثابتة لجزء عمّ
+    const JUZ_AMMA_WIRDS = [
+      { label: 'النبأ، النازعات', surahs: ['النبأ', 'النازعات'] },
+      { label: 'عبس، التكوير، الانفطار', surahs: ['عبس', 'التكوير', 'الانفطار'] },
+      { label: 'المطففين، الانشقاق', surahs: ['المطففين', 'الانشقاق'] },
+      { label: 'البروج، الطارق، الأعلى، الغاشية', surahs: ['البروج', 'الطارق', 'الأعلى', 'الغاشية'] },
+      { label: 'الفجر، البلد، الشمس', surahs: ['الفجر', 'البلد', 'الشمس'] },
+      { label: 'الليل، الضحى، الشرح، التين، العلق', surahs: ['الليل', 'الضحى', 'الشرح', 'التين', 'العلق'] },
+      { label: 'القدر، البينة، الزلزلة، العاديات، القارعة، التكاثر', surahs: ['القدر', 'البينة', 'الزلزلة', 'العاديات', 'القارعة', 'التكاثر'] },
+      { label: 'العصر، الهمزة، الفيل، قريش، الماعون، الكوثر', surahs: ['العصر', 'الهمزة', 'الفيل', 'قريش', 'الماعون', 'الكوثر'] },
+      { label: 'الكافرون، النصر، المسد، الإخلاص، الفلق، الناس', surahs: ['الكافرون', 'النصر', 'المسد', 'الإخلاص', 'الفلق', 'الناس'] }
+    ];
+
+    function buildCurriculum() {
+      const wirList = [];
+      const surahFaceCounter = {};
+
+      const getDefaultSurahForPage = (page) => {
+        let current = SURAH_NAMES_BY_START_PAGE[0].name;
+        for (const item of SURAH_NAMES_BY_START_PAGE) {
+          if (page >= item.page) current = item.name;
+        }
+        return current;
+      };
+
+      const arabicOrdinals = [
+        'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس',
+        'السابع', 'الثامن', 'التاسع', 'العاشر'
+      ];
+
+      // 128 ورداً من صفحة 518 إلى 581
+      for (let page = 518; page <= 581; page++) {
+        for (let half = 0; half < 2; half++) {
+          const surahs = (SHARED_HALF_MAP[page] && SHARED_HALF_MAP[page][half])
+            ? SHARED_HALF_MAP[page][half]
+            : [getDefaultSurahForPage(page)];
+
+          const primarySurah = surahs[0];
+          if (!surahFaceCounter[primarySurah]) surahFaceCounter[primarySurah] = 0;
+          surahFaceCounter[primarySurah] += 1;
+
+          const idx = surahFaceCounter[primarySurah];
+          const faceNum = Math.ceil(idx / 2);
+          const halfLabel = (idx % 2 === 1) ? 'النصف الأول' : 'النصف الثاني';
+          const faceOrdinal = arabicOrdinals[faceNum - 1] || `${faceNum}`;
+
+          let title = '';
+          if (surahs.length === 1) {
+            title = `سورة ${surahs[0]}: ${halfLabel} من الوجه ${faceOrdinal}`;
+          } else {
+            title = `سورة ${surahs[0]} وسورة ${surahs[1]}: مقطع مشترك`;
+          }
+
+          wirList.push({
+            id: wirList.length + 1,
+            pageRef: page,
+            half: half + 1,
+            surahs,
+            title,
+            section: 'qaf_mursalat',
+            shortDesc: `${halfLabel} من الوجه ${faceOrdinal}`
+          });
+        }
+      }
+
+      // إضافة أوراد جزء عمّ التسعة الثابتة
+      JUZ_AMMA_WIRDS.forEach((item, index) => {
+        wirList.push({
+          id: wirList.length + 1,
+          pageRef: null,
+          half: null,
+          surahs: item.surahs,
+          title: `جزء عمّ (الورد ${arabicOrdinals[index]}): ${item.label}`,
+          section: 'juz_amma',
+          shortDesc: item.label
+        });
+      });
+
+      // تقسيم الـ 137 ورداً على 23 أسبوعاً (22 × 6 + 5)
+      const weeks = [];
+      let cursor = 0;
+      for (let w = 1; w <= 23; w++) {
+        const count = (w === 23) ? 5 : 6;
+        const weekWirds = wirList.slice(cursor, cursor + count).map((wird, dIdx) => ({
+          ...wird,
+          week: w,
+          dayInWeek: dIdx + 1
+        }));
+        cursor += count;
+        const uniqueSurahs = [...new Set(weekWirds.flatMap(x => x.surahs))];
+        weeks.push({
+          number: w,
+          title: `الأسبوع ${w === 1 ? 'الأول' : w}`,
+          wirds: weekWirds,
+          surahs: uniqueSurahs
+        });
+      }
+
+      return { wirs: weeks.flatMap(w => w.wirds), weeks };
+    }
+
+    const CURRICULUM = buildCurriculum();
+
+    /*************************************************************************
+     * 2. إدارة الحالة (State) والتخزين المحلي (LocalStorage)
+     *************************************************************************/
+    const defaultState = () => ({
+      name: '',
+      completedWirds: {},    // { [wirdId]: true }
+      recitedWeeks: {},      // { [weekNumber]: true }
+      notes: {},             // { [wirdId]: "text" }
+      reviewed: {},          // { [wirdId]: true }
+      fontScale: 1,
+      lastOpenedWeek: 1
+    });
+
+    let state = loadState();
+    let activeTab = 'path';
+    let currentWeekNumber = state.lastOpenedWeek || 1;
+    let confirmCallback = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('تعذر حفظ البيانات في المتصفح الحالي.', 'error');
+      }
+    }
+
+    /*************************************************************************
+     * 3. الحسابات والإحصائيات (تُحسب دائماً من الحالة الفعلية دون تكرار نقاط)
+     *************************************************************************/
+    function computeStats() {
+      const totalWirds = CURRICULUM.wirs.length; // 137
+      const doneWirdsCount = CURRICULUM.wirs.filter(w => !!state.completedWirds[w.id]).length;
+      const percent = Math.round((doneWirdsCount / totalWirds) * 100);
+
+      let cups = 0;
+      let pendingRecite = 0;
+      let weekBonusXP = 0;
+
+      CURRICULUM.weeks.forEach(wk => {
+        const allDone = wk.wirds.every(w => !!state.completedWirds[w.id]);
+        const someDone = wk.wirds.some(w => !!state.completedWirds[w.id]);
+        const recited = !!state.recitedWeeks[wk.number];
+
+        if (allDone && recited) {
+          cups++;
+          weekBonusXP += 30;
+        } else if (someDone && !recited) {
+          pendingRecite++;
+        }
+      });
+
+      const recitedCount = CURRICULUM.weeks.filter(wk => !!state.recitedWeeks[wk.number]).length;
+      const xp = (doneWirdsCount * 10) + (recitedCount * 20) + weekBonusXP;
+
+      // السور المكتملة
+      const allSurahs = [...new Set(CURRICULUM.wirs.flatMap(w => w.surahs))];
+      const completedSurahs = allSurahs.filter(surah => {
+        const relatedWirds = CURRICULUM.wirs.filter(w => w.surahs.includes(surah));
+        return relatedWirds.length > 0 && relatedWirds.every(w => !!state.completedWirds[w.id]);
+      });
+
+      // المستوى التشجيعي
+      let level = 'بداية مباركة';
+      if (doneWirdsCount >= 110) level = 'رحلة مثمرة';
+      else if (doneWirdsCount >= 75) level = 'همة متجددة';
+      else if (doneWirdsCount >= 40) level = 'خطوات ثابتة';
+      else if (doneWirdsCount >= 12) level = 'غرسة نامية';
+
+      // الأوسمة
+      const badges = [
+        { id: 'first', icon: '🌱', title: 'أول خطوة', desc: 'إتمام أول ورد', unlocked: doneWirdsCount >= 1 },
+        { id: 'week1', icon: '🏆', title: 'أول كأس ذهبي', desc: 'إتمام وتسميع أسبوع كامل', unlocked: cups >= 1 },
+        { id: 'p25', icon: '🌸', title: 'ربع المسار', desc: 'بلوغ 25% من الرحلة', unlocked: percent >= 25 },
+        { id: 'p50', icon: '🌿', title: 'نصف الرحلة', desc: 'بلوغ 50% من المسار', unlocked: percent >= 50 },
+        { id: 'p75', icon: '✨', title: 'همة عالية', desc: 'بلوغ 75% من المسار', unlocked: percent >= 75 },
+        { id: 'surah5', icon: '📖', title: 'رفيقة السور', desc: 'إتمام 5 سور كاملة', unlocked: completedSurahs.length >= 5 },
+        { id: 'cups10', icon: '👑', title: 'ثبات مبارك', desc: 'حصد 10 كؤوس ذهبية', unlocked: cups >= 10 },
+        { id: 'p100', icon: '🌟', title: 'ختم المسار', desc: 'إتمام 100% من الخطة', unlocked: percent >= 100 }
+      ];
+
+      // أول ورد غير منجز
+      const nextWird = CURRICULUM.wirs.find(w => !state.completedWirds[w.id]) || CURRICULUM.wirs[0];
+
+      return {
+        totalWirds,
+        doneWirdsCount,
+        remainingWirds: totalWirds - doneWirdsCount,
+        percent,
+        cups,
+        pendingRecite,
+        xp,
+        level,
+        completedSurahs,
+        badges,
+        unlockedBadgesCount: badges.filter(b => b.unlocked).length,
+        nextWird
+      };
+    }
+
+    /*************************************************************************
+     * 4. رسم النبتة النامية SVG حسب نسبة التقدم
+     *************************************************************************/
+    function renderPlantSVG(percent) {
+      let leaves = '';
+      if (percent >= 5) {
+        leaves += `<path d="M50 74 Q36 62 32 48 Q45 50 50 64 Z" fill="#6ee7b7"/>`;
+      }
+      if (percent >= 15) {
+        leaves += `<path d="M50 68 Q64 56 68 42 Q55 44 50 58 Z" fill="#34d399"/>`;
+      }
+      if (percent >= 35) {
+        leaves += `<path d="M50 54 Q32 42 28 28 Q43 32 50 44 Z" fill="#86efac"/>`;
+      }
+      if (percent >= 55) {
+        leaves += `<path d="M50 50 Q68 38 72 24 Q57 28 50 40 Z" fill="#4ade80"/>`;
+      }
+      let flower = '';
+      if (percent >= 75) {
+        flower = `
+          <g transform="translate(50 24)">
+            <circle cx="0" cy="-9" r="6.5" fill="#fbcfe8"/>
+            <circle cx="8.5" cy="-3" r="6.5" fill="#f9a8d4"/>
+            <circle cx="5.5" cy="7" r="6.5" fill="#f472b6"/>
+            <circle cx="-5.5" cy="7" r="6.5" fill="#f472b6"/>
+            <circle cx="-8.5" cy="-3" r="6.5" fill="#f9a8d4"/>
+            <circle cx="0" cy="0" r="5.5" fill="${percent >= 100 ? '#facc15' : '#fde047'}"/>
+          </g>
+        `;
+      } else if (percent >= 25) {
+        flower = `<circle cx="50" cy="28" r="6" fill="#fbcfe8" stroke="#f472b6" stroke-width="1.5"/>`;
+      }
+
+      document.getElementById('plantContainer').innerHTML = `
+        <svg viewBox="0 0 100 100" class="w-full h-full">
+          <ellipse cx="50" cy="84" rx="22" ry="6" fill="#c084fc" opacity="0.45"/>
+          <path d="M50 82 L50 ${percent >= 25 ? 28 : 48}" stroke="#a7f3d0" stroke-width="4" stroke-linecap="round"/>
+          ${leaves}
+          ${flower}
+        </svg>
+      `;
+    }
+
+    /*************************************************************************
+     * 5. الاحتفالات البصرية والإشعارات
+     *************************************************************************/
+    function launchCelebration(count = 26) {
+      const colors = ['#f4c430', '#ec4899', '#a855f7', '#34d399', '#fde68a'];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.top = `-12px`;
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = `${Math.random() * 0.35}s`;
+        piece.style.animationDuration = `${1.4 + Math.random() * 0.8}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 2500);
+      }
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const styles = {
+        info: 'bg-plum-800 text-white',
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white'
+      };
+      el.className = `toast-enter pointer-events-auto rounded-2xl px-4 py-3 text-sm font-bold shadow-xl text-center w-full ${styles[type] || styles.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function openConfirm(title, message, onAccept) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      confirmCallback = onAccept;
+      const modal = document.getElementById('confirmModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirm() {
+      const modal = document.getElementById('confirmModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      confirmCallback = null;
+    }
+
+    /*************************************************************************
+     * 6. تحديث الواجهات (Render)
+     *************************************************************************/
+    function renderAll() {
+      document.documentElement.style.setProperty('--app-font-scale', state.fontScale || 1);
+
+      const stats = computeStats();
+      document.getElementById('headerUserName').textContent = state.name || 'غالية';
+      document.getElementById('statLevel').textContent = stats.level;
+      document.getElementById('statXP').textContent = stats.xp;
+      document.getElementById('statCups').textContent = stats.cups;
+      document.getElementById('statBadges').textContent = stats.unlockedBadgesCount;
+      document.getElementById('statWirds').textContent = stats.doneWirdsCount;
+      document.getElementById('statPercent').textContent = `${stats.percent}%`;
+      document.getElementById('globalProgressFill').style.width = `${stats.percent}%`;
+
+      renderPlantSVG(stats.percent);
+      renderWeeksGrid(stats.nextWird.week);
+      renderWeekView(currentWeekNumber);
+      renderStatsView(stats);
+    }
+
+    function renderWeeksGrid(suggestedWeekNumber) {
+      const grid = document.getElementById('weeksGrid');
+      grid.innerHTML = CURRICULUM.weeks.map(wk => {
+        const doneCount = wk.wirds.filter(w => !!state.completedWirds[w.id]).length;
+        const totalCount = wk.wirds.length;
+        const allDone = doneCount === totalCount;
+        const recited = !!state.recitedWeeks[wk.number];
+
+        let icon = '○';
+        let borderClass = 'border-slate-200';
+        let badgeHtml = `<span class="text-xs font-bold text-slate-500">لم يبدأ بعد</span>`;
+
+        if (allDone && recited) {
+          icon = '🏆';
+          borderClass = 'border-amber-300 bg-gradient-to-br from-amber-50/80 to-white';
+          badgeHtml = `<span class="gold-badge text-xs font-bold px-2.5 py-0.5 rounded-full">مكتمل ومُسمّع</span>`;
+        } else if (doneCount > 0) {
+          icon = '✅';
+          borderClass = 'border-emerald-300 bg-emerald-50/30';
+          badgeHtml = `<span class="text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">إنجاز مستمر</span>`;
+        } else if (wk.number === suggestedWeekNumber) {
+          icon = '📍';
+          borderClass = 'border-plum-400 bg-plum-50/40 ring-2 ring-plum-200';
+          badgeHtml = `<span class="text-xs font-bold text-plum-700 bg-plum-100 px-2.5 py-0.5 rounded-full">التالي المقترح</span>`;
+        }
+
+        const pct = Math.round((doneCount / totalCount) * 100);
+        const surahPreview = wk.surahs.slice(0, 4).join('، ') + (wk.surahs.length > 4 ? '...' : '');
+
+        return `
+          <button
+            type="button"
+            onclick="openWeek(${wk.number})"
+            class="week-card soft-card ${borderClass} rounded-2xl p-4 text-right flex flex-col justify-between gap-3 w-full"
+          >
+            <div class="flex items-start justify-between gap-2 w-full">
+              <div>
+                <div class="text-xs font-bold text-plum-500 mb-0.5">الأسبوع ${wk.number}</div>
+                <div class="text-sm font-bold text-plum-800 leading-snug">${surahPreview}</div>
+              </div>
+              <span class="text-2xl shrink-0">${icon}</span>
+            </div>
+            <div class="w-full space-y-2">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+                <span>${doneCount} من ${totalCount} أوراد</span>
+                ${badgeHtml}
+              </div>
+              <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+                <div class="h-full rounded-full ${allDone && recited ? 'bg-amber-400' : 'bg-plum-500'}" style="width:${pct}%"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderWeekView(weekNum) {
+      const wk = CURRICULUM.weeks.find(w => w.number === weekNum) || CURRICULUM.weeks[0];
+      currentWeekNumber = wk.number;
+      state.lastOpenedWeek = wk.number;
+
+      const doneCount = wk.wirds.filter(w => !!state.completedWirds[w.id]).length;
+      const totalCount = wk.wirds.length;
+      const allDone = doneCount === totalCount;
+      const recited = !!state.recitedWeeks[wk.number];
+      const pct = Math.round((doneCount / totalCount) * 100);
+
+      document.getElementById('weekTitle').textContent = `الأسبوع ${wk.number}`;
+      document.getElementById('weekSurahs').textContent = `السور المقررة: ${wk.surahs.join('، ')}`;
+      document.getElementById('weekProgressText').textContent = `${doneCount} من ${totalCount} أوراد`;
+      document.getElementById('weekProgressPercent').textContent = `${pct}%`;
+      document.getElementById('weekProgressBar').style.width = `${pct}%`;
+
+      const statusBadge = document.getElementById('weekStatusBadge');
+      if (allDone && recited) {
+        statusBadge.textContent = '🏆 كأس ذهبي';
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full gold-badge';
+      } else if (doneCount > 0) {
+        statusBadge.textContent = '✅ قيد الإنجاز';
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
+      } else {
+        statusBadge.textContent = '○ متاح للبدء';
+        statusBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+      }
+
+      document.getElementById('prevWeekBtn').disabled = wk.number === 1;
+      document.getElementById('nextWeekBtn').disabled = wk.number === 23;
+      document.getElementById('prevWeekBtn').classList.toggle('opacity-40', wk.number === 1);
+      document.getElementById('nextWeekBtn').classList.toggle('opacity-40', wk.number === 23);
+
+      document.getElementById('weekRecitedCheckbox').checked = recited;
+
+      const listEl = document.getElementById('wirdsList');
+      listEl.innerHTML = wk.wirds.map(w => {
+        const isDone = !!state.completedWirds[w.id];
+        const isReviewed = !!state.reviewed[w.id];
+        const noteVal = state.notes[w.id] || '';
+        const pageHint = w.pageRef ? `<span class="text-[11px] text-slate-400">صفحة مرجعية: ${w.pageRef}</span>` : `<span class="text-[11px] text-roseblush-500">جزء عمّ</span>`;
+
+        return `
+          <div class="soft-card rounded-2xl p-4 sm:p-5 transition ${isDone ? 'border-emerald-300 bg-emerald-50/25' : ''}">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-start gap-3">
+                <div class="h-9 w-9 shrink-0 rounded-xl flex items-center justify-center font-extrabold text-sm ${isDone ? 'bg-emerald-500 text-white' : 'bg-plum-100 text-plum-700'}">
+                  ${w.dayInWeek}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="font-extrabold text-plum-800 text-base">${w.title}</h4>
+                    ${isDone ? '<span class="text-xs gold-badge px-2 py-0.5 rounded-full font-bold">⭐ +10 XP</span>' : '<span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2 py-0.5 rounded-full font-bold">10 XP</span>'}
+                  </div>
+                  <div class="mt-0.5">${pageHint}</div>
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-2 cursor-pointer shrink-0 bg-white border ${isDone ? 'border-emerald-400' : 'border-plum-200'} rounded-xl px-3 py-2 shadow-sm hover:bg-plum-50 transition">
+                <input
+                  type="checkbox"
+                  ${isDone ? 'checked' : ''}
+                  onchange="toggleWird(${w.id}, this.checked)"
+                  class="h-5 w-5 accent-emerald-600 rounded cursor-pointer"
+                />
+                <span class="text-xs font-bold text-plum-800 hidden sm:inline">أتممت حفظ ورد اليوم</span>
+              </label>
+            </div>
+
+            <!-- مراجعة وملاحظة شخصية اختيارية -->
+            <div class="mt-3 pt-3 border-t border-plum-100/70 flex flex-col sm:flex-row sm:items-center gap-2.5">
+              <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-600 cursor-pointer shrink-0">
+                <input
+                  type="checkbox"
+                  ${isReviewed ? 'checked' : ''}
+                  onchange="toggleReviewed(${w.id}, this.checked)"
+                  class="h-4 w-4 accent-plum-600 rounded cursor-pointer"
+                />
+                <span>تمت المراجعة</span>
+              </label>
+              <input
+                type="text"
+                value="${noteVal.replace(/"/g, '&quot;')}"
+                onchange="saveNote(${w.id}, this.value)"
+                placeholder="ملاحظة شخصية اختيارية..."
+                class="flex-1 rounded-xl border border-plum-100 bg-plum-50/40 px-3 py-1.5 text-xs text-plum-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-plum-300"
+              />
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStatsView(stats) {
+      document.getElementById('sPercent').textContent = `${stats.percent}%`;
+      document.getElementById('sCups').textContent = stats.cups;
+      document.getElementById('sPendingRecite').textContent = stats.pendingRecite;
+      document.getElementById('sCompletedSurahs').textContent = stats.completedSurahs.length;
+      document.getElementById('sRemainingWirds').textContent = `${stats.remainingWirds} ورداً`;
+
+      document.getElementById('badgesGrid').innerHTML = stats.badges.map(b => `
+        <div class="rounded-2xl p-3.5 text-center border transition ${b.unlocked ? 'gold-badge shadow-sm' : 'bg-slate-50 border-slate-200 opacity-55 grayscale'}">
+          <div class="text-3xl mb-1.5">${b.icon}</div>
+          <div class="text-xs sm:text-sm font-extrabold">${b.title}</div>
+          <div class="text-[11px] opacity-80 mt-0.5">${b.desc}</div>
+        </div>
+      `).join('');
+
+      const surahsEl = document.getElementById('completedSurahsList');
+      if (stats.completedSurahs.length === 0) {
+        surahsEl.innerHTML = `<span class="text-sm text-slate-400">كل سورة تتمينها ستظهر هنا بإذن الله 🌸</span>`;
+      } else {
+        surahsEl.innerHTML = stats.completedSurahs.map(name => `
+          <span class="px-3 py-1 rounded-full bg-plum-100 text-plum-800 font-bold text-xs">سورة ${name}</span>
+        `).join('');
+      }
+    }
+
+    /*************************************************************************
+     * 7. التفاعلات والمنطق
+     *************************************************************************/
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('viewPath').classList.toggle('hidden', tab !== 'path');
+      document.getElementById('viewWeek').classList.toggle('hidden', tab !== 'week');
+      document.getElementById('viewStats').classList.toggle('hidden', tab !== 'stats');
+
+      const tabWeekBtn = document.getElementById('tabWeekBtn');
+      if (tab === 'week') tabWeekBtn.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = `tab-btn rounded-xl py-2.5 px-3 text-sm font-bold transition ${
+          isActive
+            ? 'bg-plum-600 text-white shadow-sm'
+            : 'text-plum-800 hover:bg-plum-50'
+        } ${btn.id === 'tabWeekBtn' && tab !== 'week' ? 'hidden' : ''}`;
+      });
+    }
+
+    window.openWeek = function(weekNum) {
+      currentWeekNumber = weekNum;
+      saveState();
+      renderWeekView(weekNum);
+      switchTab('week');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.toggleWird = function(wirdId, isDone) {
+      const prevStats = computeStats();
+      if (isDone) {
+        state.completedWirds[wirdId] = true;
+      } else {
+        delete state.completedWirds[wirdId];
+      }
+      saveState();
+      renderAll();
+
+      if (isDone) {
+        const newStats = computeStats();
+        const phrase = MOTIVATIONAL_PHRASES[Math.floor(Math.random() * MOTIVATIONAL_PHRASES.length)];
+        showToast(`بارك الله فيكِ! ${phrase}`, 'success');
+
+        const hitMilestone =
+          (prevStats.percent < 25 && newStats.percent >= 25) ||
+          (prevStats.percent < 50 && newStats.percent >= 50) ||
+          (prevStats.percent < 75 && newStats.percent >= 75) ||
+          (prevStats.percent < 100 && newStats.percent >= 100) ||
+          (newStats.completedSurahs.length > prevStats.completedSurahs.length);
+
+        launchCelebration(hitMilestone ? 50 : 18);
+      }
+    };
+
+    window.toggleReviewed = function(wirdId, checked) {
+      if (checked) state.reviewed[wirdId] = true;
+      else delete state.reviewed[wirdId];
+      saveState();
+    };
+
+    window.saveNote = function(wirdId, text) {
+      state.notes[wirdId] = text.trim();
+      saveState();
+    };
+
+    /*************************************************************************
+     * 8. توليد تقرير الإنجاز الأسبوعي الذكي لـ تلغرام
+     *************************************************************************/
+    function generateWeeklyReport(weekNum) {
+      const wk = CURRICULUM.weeks.find(w => w.number === weekNum);
+      const doneWirds = wk.wirds.filter(w => !!state.completedWirds[w.id]);
+      const recited = !!state.recitedWeeks[wk.number];
+
+      const lines = [];
+      if (doneWirds.length === 0) {
+        lines.push('- لم يُسجَّل حفظ أوراد بعد في هذا الأسبوع.');
+      } else {
+        const checkedSurahs = new Set();
+        doneWirds.forEach(w => {
+          if (w.section === 'juz_amma') {
+            lines.push(`- ${w.title}`);
+          } else {
+            const surah = w.surahs[0];
+            if (w.surahs.length === 1 && !checkedSurahs.has(surah)) {
+              const allSurahWirds = CURRICULUM.wirs.filter(x => x.surahs.length === 1 && x.surahs[0] === surah);
+              const allSurahDone = allSurahWirds.every(x => !!state.completedWirds[x.id]);
+              if (allSurahDone && allSurahWirds.length > 0) {
+                lines.push(`- سورة ${surah} كاملة.`);
+                checkedSurahs.add(surah);
+                return;
+              }
+            }
+            if (!checkedSurahs.has(surah)) {
+              lines.push(`- ${w.title}.`);
+            }
+          }
+        });
+      }
+
+      return [
+        '🌸 رحلتي مع حفظ الرواية',
+        '',
+        `الاسم: ${state.name || 'دارسة'}`,
+        `الأسبوع: ${wk.number}`,
+        '',
+        '📖 تم الحفظ:',
+        ...lines,
+        '',
+        `✅ الإنجاز: ${doneWirds.length} من ${wk.wirds.length} أوراد.`,
+        '',
+        `🎙️ التسميع الأسبوعي: ${recited ? 'تم بحمد الله.' : 'لم يتم بعد.'}`,
+        '',
+        'الحمد لله.'
+      ].join('\n');
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.getElementById('shareReportTextarea');
+      ta.focus();
+      ta.select();
+      try {
+        const ok = document.execCommand('copy');
+        if (ok) {
+          showToast('تم نسخ تقريركِ بنجاح. يمكنكِ الآن لصقه وإرساله في موضوع التسميع', 'success');
+          return true;
+        }
+      } catch (e) {}
+      showToast('تعذر النسخ التلقائي، يمكنكِ تحديد النص ونسخه يدوياً.', 'error');
+      return false;
+    }
+
+    /*************************************************************************
+     * 9. ربط الأحداث والتهيئة
+     *************************************************************************/
+    function initEvents() {
+      // التبويبات
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // زر واصلي رحلتكِ
+      document.getElementById('continueJourneyBtn').addEventListener('click', () => {
+        const stats = computeStats();
+        openWeek(stats.nextWird.week);
+      });
+
+      // التنقل داخل الأسبوع
+      document.getElementById('backToPathBtn').addEventListener('click', () => switchTab('path'));
+      document.getElementById('prevWeekBtn').addEventListener('click', () => {
+        if (currentWeekNumber > 1) openWeek(currentWeekNumber - 1);
+      });
+      document.getElementById('nextWeekBtn').addEventListener('click', () => {
+        if (currentWeekNumber < 23) openWeek(currentWeekNumber + 1);
+      });
+
+      // تحديد جميع أوراد الأسبوع
+      document.getElementById('markAllWeekBtn').addEventListener('click', () => {
+        const wk = CURRICULUM.weeks.find(w => w.number === currentWeekNumber);
+        openConfirm(
+          `تحديد أوراد الأسبوع ${wk.number}`,
+          'سيتم وضع علامة الحفظ على جميع أوراد هذا الأسبوع، ولن يتم تأشير خانة التسميع تلقائياً. هل تودين المتابعة؟',
+          () => {
+            wk.wirds.forEach(w => { state.completedWirds[w.id] = true; });
+            saveState();
+            renderAll();
+            launchCelebration(35);
+            showToast(`ما شاء الله! تم تسجيل جميع أوراد الأسبوع ${wk.number}.`, 'success');
+          }
+        );
+      });
+
+      // خانة التسميع الأسبوعي
+      document.getElementById('weekRecitedCheckbox').addEventListener('change', (e) => {
+        if (e.target.checked) {
+          state.recitedWeeks[currentWeekNumber] = true;
+          const wk = CURRICULUM.weeks.find(w => w.number === currentWeekNumber);
+          const allDone = wk.wirds.every(w => !!state.completedWirds[w.id]);
+          saveState();
+          renderAll();
+          launchCelebration(allDone ? 55 : 22);
+          showToast(
+            allDone
+              ? 'مبارك! حصلتِ على الكأس الذهبي لهذا الأسبوع 🏆'
+              : 'تم تسجيل التسميع بنجاح (+20 XP) 🌟',
+            'success'
+          );
+        } else {
+          delete state.recitedWeeks[currentWeekNumber];
+          saveState();
+          renderAll();
+        }
+      });
+
+      // نافذة التقرير
+      const shareModal = document.getElementById('shareModal');
+      document.getElementById('openShareModalBtn').addEventListener('click', () => {
+        document.getElementById('shareReportTextarea').value = generateWeeklyReport(currentWeekNumber);
+        shareModal.classList.remove('hidden');
+        shareModal.classList.add('flex');
+      });
+      document.getElementById('closeShareModalBtn').addEventListener('click', () => {
+        shareModal.classList.add('hidden');
+        shareModal.classList.remove('flex');
+      });
+      document.getElementById('copyReportOnlyBtn').addEventListener('click', () => {
+        copyTextFallback(document.getElementById('shareReportTextarea').value);
+      });
+      document.getElementById('copyAndOpenTelegramBtn').addEventListener('click', () => {
+        copyTextFallback(document.getElementById('shareReportTextarea').value);
+        window.open(TELEGRAM_TOPIC_URL, '_blank', 'noopener,noreferrer');
+      });
+
+      // تكبير / تصغير الخط
+      document.getElementById('fontPlusBtn').addEventListener('click', () => {
+        state.fontScale = Math.min(1.25, +(state.fontScale + 0.05).toFixed(2));
+        saveState();
+        renderAll();
+      });
+      document.getElementById('fontMinusBtn').addEventListener('click', () => {
+        state.fontScale = Math.max(0.9, +(state.fontScale - 0.05).toFixed(2));
+        saveState();
+        renderAll();
+      });
+
+      // نافذة الإعدادات
+      const settingsModal = document.getElementById('settingsModal');
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        document.getElementById('editNameInput').value = state.name || '';
+        settingsModal.classList.remove('hidden');
+        settingsModal.classList.add('flex');
+      });
+      document.getElementById('closeSettingsModalBtn').addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+      });
+      document.getElementById('saveNameBtn').addEventListener('click', () => {
+        const newName = document.getElementById('editNameInput').value.trim();
+        if (!newName) return;
+        state.name = newName;
+        saveState();
+        renderAll();
+        showToast('تم تحديث اسمكِ بنجاح.', 'success');
+      });
+
+      // تصدير واستيراد JSON
+      document.getElementById('exportBackupBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `rihlati-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('تم تنزيل النسخة الاحتياطية بنجاح.', 'success');
+      });
+
+      document.getElementById('importBackupInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = { ...defaultState(), ...parsed };
+            saveState();
+            renderAll();
+            showToast('تم استرجاع النسخة الاحتياطية بنجاح!', 'success');
+          } catch (err) {
+            showToast('ملف النسخة الاحتياطية غير صالح.', 'error');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // إعادة الضبط
+      document.getElementById('resetAppBtn').addEventListener('click', () => {
+        settingsModal.classList.add('hidden');
+        settingsModal.classList.remove('flex');
+        openConfirm(
+          'إعادة ضبط التطبيق',
+          'هل أنتِ متأكدة من رغبتكِ في مسح جميع بيانات التقدم والبدء من جديد؟',
+          () => {
+            localStorage.removeItem(STORAGE_KEY);
+            state = defaultState();
+            showWelcome();
+            renderAll();
+          }
+        );
+      });
+
+      // نافذة التأكيد
+      document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirm);
+      document.getElementById('confirmAcceptBtn').addEventListener('click', () => {
+        const fn = confirmCallback;
+        closeConfirm();
+        if (typeof fn === 'function') fn();
+      });
+
+      // شاشة الترحيب
+      document.getElementById('welcomeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('welcomeNameInput').value.trim();
+        if (!name) return;
+        state.name = name;
+        saveState();
+        document.getElementById('welcomeOverlay').classList.add('hidden');
+        document.getElementById('welcomeOverlay').classList.remove('flex');
+        renderAll();
+        showToast(`أهلاً بكِ يا ${name}! بداية مباركة بإذن الله 🌸`, 'success');
+      });
+    }
+
+    function showWelcome() {
+      const el = document.getElementById('welcomeOverlay');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function boot() {
+      const randomMsg = MOTIVATIONAL_PHRASES[Math.floor(Math.random() * MOTIVATIONAL_PHRASES.length)];
+      document.getElementById('dailyMotivation').textContent = randomMsg;
+      initEvents();
+      renderAll();
+      if (!state.name) {
+        showWelcome();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', boot);
+  </script>
+</body>
+</html>
+```
