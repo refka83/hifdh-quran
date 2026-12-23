@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -517,6 +516,15 @@
       'رحلتكِ مستمرة، وخطواتكِ الصغيرة تصنع فرقاً.'
     ];
 
+    // رسالة ثابتة طوال اليوم حسب التاريخ المحلي للدارسة
+    function renderDailyMotivation() {
+      const now = new Date();
+      const dayIndex = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+      const index = ((dayIndex % MOTIVATIONAL_PHRASES.length) + MOTIVATIONAL_PHRASES.length) % MOTIVATIONAL_PHRASES.length;
+      const el = document.getElementById('dailyMotivation');
+      if (el.textContent !== MOTIVATIONAL_PHRASES[index]) el.textContent = MOTIVATIONAL_PHRASES[index];
+    }
+
     const SURAH_NAMES_BY_START_PAGE = [
       { page: 518, name: 'ق' },
       { page: 520, name: 'الذاريات' },
@@ -774,7 +782,7 @@
       ];
 
       // أول ورد غير منجز
-      const nextWird = CURRICULUM.wirs.find(w => !state.completedWirds[w.id]) || CURRICULUM.wirs[0];
+      const nextWird = CURRICULUM.wirs.find(w => !state.completedWirds[w.id]) || null;
 
       return {
         totalWirds,
@@ -904,7 +912,9 @@
       document.getElementById('globalProgressFill').style.width = `${stats.percent}%`;
 
       renderPlantSVG(stats.percent);
-      renderWeeksGrid(stats.nextWird.week);
+      const continueBtn = document.getElementById('continueJourneyBtn');
+      continueBtn.textContent = stats.nextWird ? 'واصلي رحلتكِ ←' : 'مبارك إتمام الحفظ! 🌟';
+      renderWeeksGrid(stats.nextWird ? stats.nextWird.week : null);
       renderWeekView(currentWeekNumber);
       renderStatsView(stats);
     }
@@ -1106,9 +1116,8 @@
     }
 
     window.openWeek = function(weekNum) {
-      currentWeekNumber = weekNum;
-      saveState();
       renderWeekView(weekNum);
+      saveState();
       switchTab('week');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     };
@@ -1169,15 +1178,15 @@
           } else {
             const surah = w.surahs[0];
             if (w.surahs.length === 1 && !checkedSurahs.has(surah)) {
-              const allSurahWirds = CURRICULUM.wirs.filter(x => x.surahs.length === 1 && x.surahs[0] === surah);
-              const allSurahDone = allSurahWirds.every(x => !!state.completedWirds[x.id]);
+              const allSurahWirds = CURRICULUM.wirs.filter(x => x.surahs.includes(surah));
+              const allSurahDone = allSurahWirds.every(x => x.week === wk.number && !!state.completedWirds[x.id]);
               if (allSurahDone && allSurahWirds.length > 0) {
                 lines.push(`- سورة ${surah} كاملة.`);
                 checkedSurahs.add(surah);
                 return;
               }
             }
-            if (!checkedSurahs.has(surah)) {
+            if (w.surahs.length > 1 || !checkedSurahs.has(surah)) {
               lines.push(`- ${w.title}.`);
             }
           }
@@ -1228,7 +1237,12 @@
       // زر واصلي رحلتكِ
       document.getElementById('continueJourneyBtn').addEventListener('click', () => {
         const stats = computeStats();
-        openWeek(stats.nextWird.week);
+        if (stats.nextWird) {
+          openWeek(stats.nextWird.week);
+        } else {
+          switchTab('stats');
+          showToast('ما شاء الله! أتممتِ حفظ جميع أوراد الخطة. بارك الله فيكِ 🌸', 'success');
+        }
       });
 
       // التنقل داخل الأسبوع
@@ -1405,8 +1419,11 @@
     }
 
     function boot() {
-      const randomMsg = MOTIVATIONAL_PHRASES[Math.floor(Math.random() * MOTIVATIONAL_PHRASES.length)];
-      document.getElementById('dailyMotivation').textContent = randomMsg;
+      renderDailyMotivation();
+      setInterval(renderDailyMotivation, 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) renderDailyMotivation();
+      });
       initEvents();
       renderAll();
       if (!state.name) {
@@ -1418,4 +1435,3 @@
   </script>
 </body>
 </html>
-```
